@@ -37,4 +37,4 @@ Install FFmpeg and ffprobe for animated media import, export, and media tests. S
 
 Run `./test.sh` in Bash to build and run the Rust and headless Godot tests. Set `GODOT` to the executable path if it isn't on your PATH.
 
-On Linux x86-64, run `./build-linux.sh` with the Godot executable on your PATH or set `GODOT` to its path. Extract the archive in `dist/` and run `NuPaint`. The bundle includes Godot and the optimized Rust library. FFmpeg and ffprobe are separate installs.
+On Linux x86-64, run `./build-linux.sh` with the Godot executable on your PATH or set `GODOT` to its path. Extract the archive in `dist/` and run `NuPaint`. The optimized build runs without the Godot editor. Install the matching Godot export templates before building. FFmpeg and ffprobe are separate installs.
