@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/checkpoint_compare.gd" id="1"]
+
+[node name="CheckpointCompare" type="Control"]
+custom_minimum_size = Vector2(320, 200)
+mouse_default_cursor_shape = 10
+script = ExtResource("1")

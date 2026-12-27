@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+
+[node name="ColorSwatch" type="PaintColorSwatch"]
+focus_mode = 0
+
+[node name="Chip" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+mouse_filter = 2
+
+[node name="Popup" type="PopupPanel" parent="."]
+
+[node name="Body" type="VBoxContainer" parent="Popup"]
+
+[node name="Scroll" type="ScrollContainer" parent="Popup/Body"]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0

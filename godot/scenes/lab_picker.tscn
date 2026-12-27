@@ -1,0 +1,270 @@
+[gd_scene load_steps=1 format=3]
+
+
+
+[node name="LabPicker" type="LabPicker"]
+custom_minimum_size = Vector2(280, 0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="Options" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="HarmonyMode" type="OptionButton" parent="Options"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Color harmony"
+item_count = 5
+selected = 0
+popup/item_0/text = "Analogous"
+popup/item_0/id = 0
+popup/item_1/text = "Complementary"
+popup/item_1/id = 1
+popup/item_2/text = "Split complementary"
+popup/item_2/id = 2
+popup/item_3/text = "Triadic"
+popup/item_3/id = 3
+popup/item_4/text = "Tetradic"
+popup/item_4/id = 4
+
+[node name="Eyedropper" type="PaintEyedropper" parent="Options"]
+layout_mode = 2
+custom_minimum_size = Vector2(30, 28)
+focus_mode = 0
+
+[node name="Mode" type="MenuButton" parent="Options"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+flat = false
+text = "⋯"
+tooltip_text = "Color space"
+
+[node name="WheelRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ColorPlane" type="TextureRect" parent="WheelRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(228, 228)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 0
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Marker" type="Control" parent="WheelRow/ColorPlane"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HarmonyColors" type="VBoxContainer" parent="WheelRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Selection" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Preview" type="ColorRect" parent="Selection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+size_flags_horizontal = 3
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.4663, 0.4663, 0.4663, 1)
+
+[node name="HexLabel" type="Label" parent="Selection"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="LightnessLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Lightness"
+
+[node name="LightnessStrip" type="TextureRect" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 0
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 0
+
+[node name="LRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LRow"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+text = "L*"
+
+[node name="LSlider" type="DragField" parent="LRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+step = 0.1
+value = 50.0
+
+[node name="LValue" type="Label" parent="LRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+text = "50.0"
+horizontal_alignment = 2
+
+[node name="XRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="XName" type="Label" parent="XRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+text = "a*"
+
+[node name="XSlider" type="DragField" parent="XRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -128.0
+max_value = 127.0
+step = 0.1
+
+[node name="XValue" type="Label" parent="XRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+text = "0.0"
+horizontal_alignment = 2
+
+[node name="YRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="YName" type="Label" parent="YRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+text = "b*"
+
+[node name="YSlider" type="DragField" parent="YRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -128.0
+max_value = 127.0
+step = 0.1
+
+[node name="YValue" type="Label" parent="YRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+text = "0.0"
+horizontal_alignment = 2
+
+[node name="Channels" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="First" type="DragField" parent="Channels"]
+layout_mode = 2
+sensitivity = 1.0
+show_progress = true
+
+[node name="Second" type="DragField" parent="Channels"]
+layout_mode = 2
+sensitivity = 1.0
+show_progress = true
+
+[node name="Third" type="DragField" parent="Channels"]
+layout_mode = 2
+sensitivity = 1.0
+show_progress = true
+
+[node name="Fourth" type="DragField" parent="Channels"]
+layout_mode = 2
+sensitivity = 1.0
+show_progress = true
+
+[node name="Alpha" type="DragField" parent="."]
+unique_name_in_owner = true
+caption = "Opacity"
+precision = 1
+step = 0.1
+value = 100.0
+suffix = "%"
+show_progress = true
+sensitivity = 1.0
+
+[node name="StatusLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="SaveHarmony" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Save harmony colors"
+
+[node name="PaletteSeparator" type="HSeparator" parent="."]
+layout_mode = 2
+
+[node name="PaletteHeading" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Palette"
+
+[node name="PaletteButtons" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="AddColor" type="Button" parent="PaletteButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "+ Save color"
+
+[node name="ClearColors" type="Button" parent="PaletteButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear"
+
+[node name="SavedColors" type="GridContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 6
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+
+[node name="PaletteHelp" type="Label" parent="."]
+visible = false
+layout_mode = 2
+text = "Click to select. Right-click to remove."
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="ClearPaletteDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Clear saved colors"
+dialog_text = "Remove all saved colors?"
+ok_button_text = "Clear"
+
+[connection signal="gui_input" from="WheelRow/ColorPlane" to="." method="_on_plane_input"]
+[connection signal="gui_input" from="LightnessStrip" to="." method="_on_lightness_input"]
+[connection signal="value_changed" from="LRow/LSlider" to="." method="_on_l_changed"]
+[connection signal="value_changed" from="XRow/XSlider" to="." method="_on_x_changed"]
+[connection signal="value_changed" from="YRow/YSlider" to="." method="_on_y_changed"]
+[connection signal="item_selected" from="Options/HarmonyMode" to="." method="_on_harmony_changed"]
+[connection signal="pressed" from="SaveHarmony" to="." method="_save_harmony"]
+[connection signal="pressed" from="PaletteButtons/AddColor" to="." method="_save_current_color"]
+[connection signal="pressed" from="PaletteButtons/ClearColors" to="." method="_request_clear_palette"]
+[connection signal="confirmed" from="ClearPaletteDialog" to="." method="_clear_palette"]
+
+[connection signal="value_changed" from="Alpha" to="." method="_alpha"]

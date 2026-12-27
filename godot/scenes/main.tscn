@@ -1,0 +1,450 @@
+[gd_scene format=3 uid="uid://dbin6yvml6mpb"]
+
+[ext_resource type="Script" path="res://scenes/layer_masks.gd" id="masks"]
+[ext_resource type="Script" path="res://scenes/gradients.gd" id="grad"]
+[ext_resource type="Script" path="res://scenes/generators.gd" id="gen"]
+[ext_resource type="Script" path="res://scenes/timeline.gd" id="time"]
+[ext_resource type="PackedScene" path="res://scenes/lab_picker.tscn" id="3"]
+[ext_resource type="Script" uid="uid://ch6ik4sb4fe27" path="res://modding/host.gd" id="mods"]
+
+[sub_resource type="StyleBoxFlat" id="FloatingPanel"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.145, 0.15, 0.16, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.33, 0.35, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.42)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[node name="Main" type="PaintMain" unique_id=1186398519]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=206338418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.09, 0.09, 1)
+
+[node name="Layout" type="VBoxContainer" parent="." unique_id=350274743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 1
+
+[node name="Workspace" type="HBoxContainer" parent="Layout" unique_id=807429638]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="PaintCanvas" type="PaintCanvas" parent="Layout/Workspace" unique_id=1077602333]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 200)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Sidebar" type="MarginContainer" parent="." unique_id=1049904242]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(328, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Column" type="VBoxContainer" parent="Sidebar" unique_id=68383612]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ColorCard" type="PanelContainer" parent="Sidebar/Column" unique_id=472047734]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.2
+theme_override_styles/panel = SubResource("FloatingPanel")
+
+[node name="ColorScroll" type="ScrollContainer" parent="Sidebar/Column/ColorCard" unique_id=1013703011]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+horizontal_scroll_mode = 0
+
+[node name="LabPicker" parent="Sidebar/Column/ColorCard/ColorScroll" unique_id=261353731 instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LayerCard" type="PanelContainer" parent="Sidebar/Column" unique_id=1389265503]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("FloatingPanel")
+
+[node name="Body" type="VBoxContainer" parent="Sidebar/Column/LayerCard" unique_id=28756609]
+layout_mode = 2
+
+[node name="LayerHeader" type="HBoxContainer" parent="Sidebar/Column/LayerCard/Body" unique_id=191803842]
+layout_mode = 2
+
+[node name="FoldSidebar" type="Button" parent="Sidebar/Column/LayerCard/Body/LayerHeader" unique_id=102444574]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Compact sidebar"
+text = "»"
+
+[node name="LayerTitle" type="Label" parent="Sidebar/Column/LayerCard/Body/LayerHeader" unique_id=1572278155]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "LAYERS"
+
+[node name="NewGroup" type="Button" parent="Sidebar/Column/LayerCard/Body/LayerHeader" unique_id=760638945]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "New empty group · Ctrl+G groups selected layers"
+focus_mode = 0
+text = "+ Group"
+
+[node name="AddLayer" type="Button" parent="Sidebar/Column/LayerCard/Body/LayerHeader" unique_id=68474820]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Add layer (Ctrl+N)"
+text = "+"
+
+[node name="DeleteLayer" type="Button" parent="Sidebar/Column/LayerCard/Body/LayerHeader" unique_id=1041072785]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Delete layer"
+text = "−"
+
+[node name="Blend" type="OptionButton" parent="Sidebar/Column/LayerCard/Body" unique_id=1792666663]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Blend selected layers"
+focus_mode = 0
+
+[node name="LayerScroll" type="ScrollContainer" parent="Sidebar/Column/LayerCard/Body" unique_id=316543142]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Layers" type="VBoxContainer" parent="Sidebar/Column/LayerCard/Body/LayerScroll" unique_id=1985331925]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="LayerMenu" type="PopupMenu" parent="." unique_id=488259838]
+unique_name_in_owner = true
+
+[node name="ProjectBar" type="HBoxContainer" parent="." unique_id=1015799899]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="FileMenu" type="MenuButton" parent="ProjectBar" unique_id=830115090]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "File ▾"
+flat = false
+
+[node name="ToolsMenu" type="PaintToolsMenu" parent="ProjectBar" unique_id=286228678]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Tools ▾"
+flat = false
+
+[node name="Help" type="MenuButton" parent="ProjectBar" unique_id=705099526]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Help ▾"
+flat = false
+
+[node name="Projects" type="MenuButton" parent="ProjectBar" unique_id=1950035222]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(128, 28)
+layout_mode = 2
+tooltip_text = "Switch project · Ctrl+Tab"
+theme_override_font_sizes/font_size = 13
+flat = false
+
+[node name="Tools" type="VBoxContainer" parent="." unique_id=1880188405]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 72.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Brush" type="Button" parent="Tools" unique_id=1609213032]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 28)
+layout_mode = 2
+tooltip_text = "Brush (B) · Builds up on repeated passes · Shift + left drag for size · Ctrl + left drag for softness"
+theme_override_font_sizes/font_size = 13
+toggle_mode = true
+text = "Brush"
+
+[node name="Eraser" type="Button" parent="Tools" unique_id=3266580]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 28)
+layout_mode = 2
+tooltip_text = "Eraser (E) · Shift + left drag for size · Ctrl + left drag for softness"
+theme_override_font_sizes/font_size = 13
+toggle_mode = true
+text = "Eraser"
+
+[node name="Fill" type="MenuButton" parent="Tools" unique_id=2013081541]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 28)
+layout_mode = 2
+tooltip_text = "Fill (F) · Right-click to erase a connected area"
+theme_override_font_sizes/font_size = 13
+flat = false
+text = "Fill ▾"
+
+[node name="Picker" type="Button" parent="Tools" unique_id=856809167]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 28)
+layout_mode = 2
+tooltip_text = "Pick (I)"
+theme_override_font_sizes/font_size = 13
+toggle_mode = true
+text = "Pick"
+
+[node name="Lasso" type="Button" parent="Tools" unique_id=2406634]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 28)
+layout_mode = 2
+tooltip_text = "Freehand fill (D)"
+theme_override_font_sizes/font_size = 13
+toggle_mode = true
+text = "Free fill"
+
+[node name="Blur" type="Button" parent="Tools" unique_id=2125538623]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 28)
+layout_mode = 2
+tooltip_text = "Blur (U) · Shift + left drag for size · Ctrl + left drag for softness"
+theme_override_font_sizes/font_size = 13
+toggle_mode = true
+text = "Blur"
+
+[node name="Smear" type="Button" parent="Tools" unique_id=2053947257]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 28)
+layout_mode = 2
+tooltip_text = "Smear (S) · Shift + left drag for size · Ctrl + left drag for softness"
+theme_override_font_sizes/font_size = 13
+toggle_mode = true
+text = "Smear"
+
+[node name="SelectMenu" type="MenuButton" parent="Tools" unique_id=945562091]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Selection tools · Shift adds · Alt subtracts · Shift+Alt intersects"
+theme_override_font_sizes/font_size = 13
+text = "Select ▾"
+flat = false
+
+[node name="WarpMenu" type="MenuButton" parent="Tools" unique_id=2089590599]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Warp tools · Shift + drag for size · Ctrl + drag for softness"
+theme_override_font_sizes/font_size = 13
+text = "Warp ▾"
+flat = false
+
+[node name="SaveProject" type="FileDialog" parent="." unique_id=426749110]
+unique_name_in_owner = true
+title = "Save Project"
+access = 2
+filters = PackedStringArray("*.nupaint,*.gdpaint ; NuPaint project")
+use_native_dialog = true
+
+[node name="OpenProject" type="FileDialog" parent="." unique_id=1034205948]
+unique_name_in_owner = true
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.nupaint,*.gdpaint,*.png,*.jpg,*.jpeg,*.webp,*.bmp,*.tga ; Images and NuPaint projects", "*.nupaint,*.gdpaint ; NuPaint project", "*.png,*.jpg,*.jpeg,*.webp,*.bmp,*.tga ; Images")
+use_native_dialog = true
+
+[node name="ImportImage" type="FileDialog" parent="." unique_id=980256690]
+unique_name_in_owner = true
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png,*.jpg,*.jpeg,*.webp,*.bmp,*.tga ; Images")
+use_native_dialog = true
+
+[node name="DropImages" type="ConfirmationDialog" parent="." unique_id=1277225289]
+unique_name_in_owner = true
+title = "Open Images"
+ok_button_text = "Add as Layers"
+
+[node name="CloseProject" type="ConfirmationDialog" parent="." unique_id=601825195]
+unique_name_in_owner = true
+title = "Close Project"
+ok_button_text = "Save"
+
+[node name="ProjectError" type="AcceptDialog" parent="." unique_id=514299730]
+unique_name_in_owner = true
+title = "NuPaint"
+
+[node name="SaveDialog" type="FileDialog" parent="." unique_id=803414461]
+unique_name_in_owner = true
+access = 2
+filters = PackedStringArray("*.png ; PNG image")
+use_native_dialog = true
+
+[node name="NewFile" type="ConfirmationDialog" parent="." unique_id=51995295]
+unique_name_in_owner = true
+title = "New File"
+size = Vector2i(440, 340)
+force_native = true
+min_size = Vector2i(400, 320)
+ok_button_text = "Create"
+
+[node name="Scroll" type="ScrollContainer" parent="NewFile"]
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Fields" type="VBoxContainer" parent="NewFile/Scroll" unique_id=1282810221]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="PresetLabel" type="Label" parent="NewFile/Scroll/Fields" unique_id=546296077]
+layout_mode = 2
+text = "Preset"
+
+[node name="NewPreset" type="OptionButton" parent="NewFile/Scroll/Fields" unique_id=1774285189]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="DimensionsRow" type="HBoxContainer" parent="NewFile/Scroll/Fields" unique_id=253720166]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="WidthColumn" type="VBoxContainer" parent="NewFile/Scroll/Fields/DimensionsRow" unique_id=1053781262]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="NewFile/Scroll/Fields/DimensionsRow/WidthColumn" unique_id=479490627]
+layout_mode = 2
+text = "Width (px)"
+
+[node name="NewWidth" type="LineEdit" parent="NewFile/Scroll/Fields/DimensionsRow/WidthColumn" unique_id=1126825250]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1024"
+max_length = 4
+select_all_on_focus = true
+
+[node name="HeightColumn" type="VBoxContainer" parent="NewFile/Scroll/Fields/DimensionsRow" unique_id=1096237900]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="NewFile/Scroll/Fields/DimensionsRow/HeightColumn" unique_id=728371691]
+layout_mode = 2
+text = "Height (px)"
+
+[node name="NewHeight" type="LineEdit" parent="NewFile/Scroll/Fields/DimensionsRow/HeightColumn" unique_id=1847088394]
+unique_name_in_owner = true
+layout_mode = 2
+text = "768"
+max_length = 4
+select_all_on_focus = true
+
+[node name="SwapDimensions" type="Button" parent="NewFile/Scroll/Fields" unique_id=499916614]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Swap width and height"
+
+[node name="WhiteBackground" type="CheckButton" parent="NewFile/Scroll/Fields" unique_id=1615939397]
+unique_name_in_owner = true
+layout_mode = 2
+text = "White background"
+
+[node name="NewError" type="Label" parent="NewFile/Scroll/Fields" unique_id=594680287]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.4, 1)
+autowrap_mode = 2
+
+[node name="Warning" type="Label" parent="NewFile/Scroll/Fields" unique_id=1636727257]
+layout_mode = 2
+text = "The new file opens in a separate project tab."
+autowrap_mode = 2
+
+[node name="Recovery" type="ConfirmationDialog" parent="." unique_id=896987680]
+unique_name_in_owner = true
+title = "Recover projects"
+ok_button_text = "Recover"
+cancel_button_text = "Later"
+
+[node name="Shaders" type="PaintShaders" parent="." unique_id=1482991178]
+unique_name_in_owner = true
+title = "Shader settings"
+ok_button_text = "Done"
+
+[node name="ModHost" type="Node" parent="." unique_id=1049543392]
+script = ExtResource("mods")
+
+[node name="Timeline" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("time")
+
+
+[node name="Generators" type="Node" parent="."]
+script = ExtResource("gen")
+
+[node name="Gradients" type="Node" parent="."]
+script = ExtResource("grad")
+
+[node name="LayerMasks" type="Node" parent="."]
+script = ExtResource("masks")

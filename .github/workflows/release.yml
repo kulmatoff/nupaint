@@ -1,0 +1,53 @@
+name: NuPaint desktop release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: '4.7.2'
+          include-templates: true
+          use-dotnet: false
+      - run: rustup update stable
+      - run: cargo +stable test --locked --manifest-path rust/Cargo.toml
+      - run: python package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NuPaint-${{ runner.os }}
+          path: dist/NuPaint-*
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - name: Publish tested downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=v$(python -c 'import tomllib; print(tomllib.load(open("rust/Cargo.toml","rb"))["package"]["version"])')
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "$tag" ]]; then exit 1; fi
+          if gh release view "$tag" >/dev/null 2>&1; then echo "$tag already released"; exit 0; fi
+          cd packages
+          sha256sum NuPaint-* > SHA256SUMS.txt
+          gh release create "$tag" --target "$GITHUB_SHA" --title "NuPaint $tag" \
+            --notes "Extract the archive for your operating system and open NuPaint. Windows and macOS builds are not publisher-signed. Install FFmpeg and ffprobe for animated media support." NuPaint-* SHA256SUMS.txt

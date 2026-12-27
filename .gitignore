@@ -1,0 +1,38 @@
+# Cargo and native build products
+**/target/
+*.so
+*.dylib
+*.dll
+*.pdb
+*.rlib
+*.rmeta
+*.o
+*.obj
+
+# Godot import cache, generated builds and local export credentials
+**/.godot/
+**/.import/
+/godot/android/
+/godot-cache-backup-*/
+/build/
+/dist/
+/exports/
+*.pck
+*.apk
+*.aab
+export_credentials.cfg
+
+# Local documents, recovery copies and editor scratch files
+*.nupaint
+*.gdpaint
+*.bak
+*.tmp
+*.log
+*~
+*.swp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+__pycache__/
+/saves/
