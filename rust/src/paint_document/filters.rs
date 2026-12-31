@@ -1,7 +1,7 @@
 use super::colors::{self, Rgb};
 use super::*;
 
-pub(super) const COUNT: usize = 26;
+pub(super) const COUNT: usize = 27;
 #[derive(Default, Clone, PartialEq)]
 pub(super) struct Filters {
     pub basic: u8,
@@ -75,7 +75,7 @@ impl Filters {
         let mut order = vec![0, 1];
         order.extend(self.passes.iter().map(|p| p.id + 2));
         order.sort_by_key(|&id| {
-            let v = get(if id == 27 { 44 } else { 5 + id }, -1.) as i32;
+            let v = get(if id >= 27 { 44 + id - 27 } else { 5 + id }, -1.) as i32;
             if v < 0 { i32::MAX } else { v }
         });
         for id in order {
@@ -134,6 +134,7 @@ impl Filters {
                     local,
                 ),
                 21 => toon(data, w, h, a, b, c, d),
+                26 => super::revolve::render(data, w, h, v, params),
                 25 => {
                     if let Some(program) = &self.program {
                         program.render(data, w, h, t, v);

@@ -389,8 +389,12 @@ impl State {
                             *p = v;
                         }
                     }
-                    (25 | 26, 4..=7) => {
-                        let base = if section == 26 { 40 } else { 32 };
+                    (25 | 26 | 28, 4..=7) => {
+                        let base = match section {
+                            26 => 40,
+                            28 => 46,
+                            _ => 32,
+                        };
                         if let Some(p) = l.options.params.get_mut(base + j - 4) {
                             *p = v;
                         }
@@ -655,6 +659,11 @@ impl PaintDocument {
                     v
                 };
                 values.insert((s + 1) * 8 + j, value);
+            }
+            if s == 28 {
+                for (j, default) in [18., -45., 60., 20.].into_iter().enumerate() {
+                    values.insert(236 + j, param(46 + j, default));
+                }
             }
             if s == 26 {
                 for j in 0..4 {

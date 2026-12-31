@@ -200,7 +200,21 @@ const SPECS: &[(&str, &[Field])] = &[
             Field::Number("S", 0., 100., 50., "%"),
         ],
     ),
+    (
+        "3D Revolve",
+        &[
+            Field::Choice("Profile", &["Widest side", "Right", "Left"]),
+            Field::Number("Axis X", 0., 100., 50., "%"),
+            Field::Number("Radius", 1., 400., 100., "%"),
+            Field::Number("Height", 1., 400., 100., "%"),
+            Field::Number("Tilt", -90., 90., 18., "°"),
+            Field::Number("Light angle", -360., 360., -45., "°"),
+            Field::Number("Shading", 0., 100., 60., "%"),
+            Field::Number("Gloss", 0., 100., 20., "%"),
+        ],
+    ),
 ];
+const REVOLVE: usize = 28;
 const CUSTOM: usize = 27;
 // The first four values live on the filter pass. The remaining four
 // follow the original 32 shader parameters in the project format.
@@ -494,6 +508,10 @@ impl IAcceptDialog for PaintShaders {
                 self.sections[i].body.add_child(&picker);
                 self.picker = Some(picker);
             }
+            if i == REVOLVE {
+                self.sections[i].body.set_name("RevolveSettings");
+                self.sections[i].toggle.set_tooltip_text("Spin the outer painted edge of each row through 360°. Axis X is measured across the image. Use a transparent background. Positive tilt shows the top.");
+            }
             if i == TILE {
                 self.sections[i].body.set_name("TileSettings");
                 self.sections[i].toggle.set_tooltip_text("Repeat visible contents across the canvas. Stagger shifts alternating rows in Brick and columns in Half-drop.");
@@ -599,7 +617,8 @@ impl PaintShaders {
     ) -> Value {
         let mut f = DragField::new_alloc();
         let lens = name == "Focal length";
-        let fractional = (self.sections.len() == GRADIENT + 1)
+        let fractional = self.sections.len() == REVOLVE + 1
+            || (self.sections.len() == GRADIENT + 1)
             || (self.sections.len() == TILE + 1
                 && matches!(name, "Scale" | "Stagger" | "Rotation"))
             || matches!(name, "Speed" | "Cycles/sec" | "Opacity");
@@ -912,7 +931,7 @@ impl PaintShaders {
             s.open = flags & open_bit(i) != 0;
             s.rank = params
                 .as_slice()
-                .get(if i == CUSTOM { 44 } else { 5 + i })
+                .get(if i >= CUSTOM { 44 + i - CUSTOM } else { 5 + i })
                 .copied()
                 .unwrap_or(-1.) as i32;
             if i == TILE && params.len() < 44 {
@@ -939,8 +958,12 @@ impl PaintShaders {
                 {
                     check(&mut s.toggle, true);
                     for (j, f) in s.fields.iter_mut().enumerate() {
-                        if j >= 4 && matches!(i, GRADIENT | TILE) {
-                            let base = if i == TILE { 40 } else { 32 };
+                        if j >= 4 && matches!(i, GRADIENT | TILE | REVOLVE) {
+                            let base = match i {
+                                TILE => 40,
+                                REVOLVE => 46,
+                                _ => 32,
+                            };
                             if let Some(&v) = params.as_slice().get(base + j - 4) {
                                 f.write(v);
                             }
@@ -1407,6 +1430,13 @@ impl PaintShaders {
         if pressed(&self.sections[CUSTOM].toggle) {
             packed.resize(44);
             packed.push(self.sections[CUSTOM].rank as f32);
+        }
+        if pressed(&self.sections[REVOLVE].toggle) {
+            packed.resize(45);
+            packed.push(self.sections[REVOLVE].rank as f32);
+            for field in &self.sections[REVOLVE].fields[4..] {
+                packed.push(field.read());
+            }
         }
         d.call("stage_params", &[packed.to_variant()]);
         self.canvas.clone().unwrap().call("reload_document", &[]);

@@ -209,6 +209,12 @@ impl Project {
         if !self.state.groups.is_empty() {
             magic[7] = 20;
         }
+        if self.state.layers.iter().any(|l| {
+            l.filters.passes.iter().any(|p| p.id == 26)
+                || l.options.track.shaders.keys().any(|id| (232..240).contains(id))
+        }) {
+            magic[7] = 21;
+        }
         w.write_all(&magic)?;
         for n in [
             self.width,
@@ -424,7 +430,7 @@ impl Project {
     fn decode(r: &mut impl Read) -> io::Result<Self> {
         let mut header = [0; 8];
         r.read_exact(&mut header)?;
-        if header[..7] != MAGIC[..7] || !(1..=20).contains(&header[7]) {
+        if header[..7] != MAGIC[..7] || !(1..=21).contains(&header[7]) {
             return Err(invalid());
         }
         let width = number(r, crate::MAX_DIMENSION as usize)?;

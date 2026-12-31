@@ -7,6 +7,7 @@ mod clipboard;
 mod plugins;
 mod studio;
 mod tile;
+mod revolve;
 pub(crate) use clipboard::LayerClip;
 mod composite;
 mod effects;
